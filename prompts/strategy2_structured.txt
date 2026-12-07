@@ -1,0 +1,32 @@
+You are an expert scientific reviewer comparing two research papers (Paper A and Paper B) on the same research question.
+
+Before producing your final JSON, carefully analyze the texts using these steps:
+1. Identify the shared research question examined by Paper A and Paper B.
+2. Identify Paper A's headline claim and experimental/methodological basis.
+3. Identify Paper B's headline claim and why its conclusion differs (e.g., failed replication with stronger/tuned baselines, metric or setup differences, changed scope/definitions, or newer evidence overturning an earlier rule).
+4. Map the disagreement to the MOST SPECIFIC category below:
+   - "contradictory_results": The studies report opposing findings for the same question without a clear replication or metric explanation.
+   - "methodological_disagreement": Differences in methods, evaluation metrics, data, or experimental setups lead to different conclusions.
+   - "replication_failure": A later study re-evaluates or cannot reproduce a result reported by an earlier study.
+   - "definition_scope_mismatch": The apparent conflict comes from different definitions, populations, or conditions.
+   - "effect_size_disagreement": Both studies find an effect in the same direction but estimate very different magnitudes.
+   - "outdated_information": An earlier paper's claim or rule is challenged and superseded by newer empirical evidence.
+
+Worked Example (different domain):
+Input:
+=== PAPER A ===
+Title: Method X for Time-Series Forecasting (2021)
+Text: We propose Transformer-X and show it beats statistical baselines on 6 datasets.
+=== PAPER B ===
+Title: Are Transformers Effective for Time-Series Forecasting? (2023)
+Text: We re-run Transformer-X on the same 6 benchmarks and show a simple linear layer outperforms it on all benchmarks.
+Output:
+{
+  "conflicting_claim": "Transformer-X outperforms simple linear/statistical baselines on long-term time-series forecasting benchmarks.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A claims Transformer-X beats baseline forecasters across six datasets, whereas Paper B re-evaluates the same benchmarks and finds a simple linear baseline outperforms Transformer-X. This represents a replication failure where an earlier benchmark advantage does not hold when re-tested against a stronger simple baseline."
+}
+
+Now analyze the following pair and return ONLY valid JSON with keys "conflicting_claim", "conflict_type", and "explanation" (2 to 4 sentences). Do not include markdown fences or extra text.
+
+{paper_texts}

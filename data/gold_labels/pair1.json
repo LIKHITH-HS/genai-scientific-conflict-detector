@@ -1,0 +1,21 @@
+{
+  "pair_id": "lastname-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Replacing the dot product with a learned neural interaction function (MLP/NeuMF) outperforms standard Matrix Factorization on implicit-feedback collaborative filtering.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 4.2 (Figures 4-5) & Section 4.2.1 (Table 2): On MovieLens-1M and Pinterest, NeuMF outperforms eALS and BPR by an average relative improvement of 4.5% and 4.9% (p < 0.01), reaching HR@10 = 0.730 / NDCG@10 = 0.447 on MovieLens (64 factors) and HR@10 = 0.880 / NDCG@10 = 0.558 on Pinterest (16 factors).",
+  "evidence_b": "Section 3.3 (Figure 2) & Section 3.4 (Table 1): On the exact same MovieLens-1M and Pinterest splits and protocol, a properly tuned dot-product Matrix Factorization baseline outperforms MLP and NeuMF across all metrics and dimensions except one point (pretrained NeuMF MovieLens HR@10 at d=192), achieving HR@10 = 0.7294 / NDCG@10 = 0.4523 on MovieLens and HR@10 = 0.8895 / NDCG@10 = 0.5794 on Pinterest versus 0.7093 / 0.4349 and 0.8777 / 0.5576 for non-cherry-picked MLP+GMF.",
+  "explanation": "Paper A concludes that learned neural interaction layers (MLP and NeuMF) surpass Matrix Factorization baselines, whereas Paper B re-evaluates the exact same benchmarks with a properly regularized and tuned dot-product Matrix Factorization model and finds it outperforms both MLP and NeuMF. Paper B further shows in Section 4 (Figure 3) and Appendix A.3 that MLPs struggle to approximate high-dimensional dot products and that Paper A's predictive-factor notation obscured larger underlying embedding sizes."
+}

@@ -1,0 +1,11 @@
+You are analyzing two scientific papers (Paper A and Paper B) that address the same research question.
+Identify the main scientific conflict between Paper A and Paper B.
+
+Return ONLY valid JSON with these exact three keys:
+- "conflicting_claim": one concise sentence stating the main claim on which the papers disagree.
+- "conflict_type": choose EXACTLY ONE label from ["contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"].
+- "explanation": 2 to 4 sentences explaining the disagreement between Paper A and Paper B.
+
+Do not include markdown code fences or any text outside the JSON object.
+
+{paper_texts}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "lastname-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2304.15004"
+  },
+  "conflicting_claim": "Large language models exhibit sharp, unpredictable emergent capabilities at critical scale thresholds that cannot be predicted by extrapolating smaller models.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2, Section 3 (Figure 2), & Table 1: Defines emergent abilities as capabilities absent in smaller models that jump abruptly above random after a critical scale threshold (e.g., BIG-Bench arithmetic jumping at ~2e22 FLOPs for GPT-3 and ~1e23 FLOPs for LaMDA, TruthfulQA, Grounded Mappings, and MMLU), while Appendix A.1-A.2 (Figure 7) argues emergence persists across generative metrics.",
+  "evidence_b": "Section 1, Section 2 (Figure 2), Section 3 (Figures 3-4), & Section 4 (Figures 5-6): Shows that >92% of claimed emergent abilities on BIG-Bench occur under two nonlinear or discontinuous metrics (Multiple Choice Grade and Exact String Match). Holding model outputs fixed, switching to linear/continuous metrics such as Token Edit Distance or Brier Score (or increasing test-set resolution) eliminates the sharp jumps and reveals smooth, predictable scaling.",
+  "explanation": "Paper A interprets sharp performance jumps on downstream benchmarks as qualitative phase-like emergent abilities of scaling LLMs, whereas Paper B demonstrates that these apparent jumps are induced by the researcher's choice of nonlinear or discontinuous evaluation metrics and limited test resolution. When evaluated with continuous or linear metrics on the same outputs, performance scales smoothly and predictably."
+}

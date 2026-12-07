@@ -1,0 +1,21 @@
+{
+  "pair_id": "lastname-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2001.08361"
+  },
+  "paper_b": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2203.15556"
+  },
+  "conflicting_claim": "For a fixed compute budget, optimal LLM training should allocate most extra compute to scaling model parameters (N ~ C^0.73) rather than training tokens (D ~ C^0.27).",
+  "conflict_type": "outdated_information",
+  "evidence_a": "Section 1.1, Section 6.1 (Figure 14, Eq. 6.1-6.2), & Appendix A (Table 6): Finds optimal non-embedding parameter count scales as N_opt ~ C_min^0.73 while optimal dataset tokens grow slowly as D_opt ~ C_min^0.27, concluding that compute-efficient training uses very large models trained on modest data and stopped far short of convergence.",
+  "evidence_b": "Section 2, Section 3 (Figures 1-4, Table 2), & Section 4.2 (Table 6): Across over 400 training runs (70M to >16B parameters) with cosine learning-rate schedules matched to each token horizon, three estimation approaches find N_opt ~ C^a and D_opt ~ C^b with near-equal exponents (0.50/0.50, 0.49/0.51, and 0.46/0.54). Validated by 70B Chinchilla (1.4T tokens) outperforming 280B Gopher (300B tokens) at equal compute, reaching 67.6% vs. 60.0% 5-shot accuracy on MMLU.",
+  "explanation": "Paper A's 2020 scaling prescription advised prioritizing model parameter count over dataset size, causing subsequent LLMs to be trained around ~300B tokens and undertrained. Paper B updates this finding with newer evidence across 400+ models and shows that Paper A's fixed learning-rate schedule and smaller model range overestimated intermediate losses; matching the cosine schedule to the training horizon reveals parameters and tokens should scale in roughly equal (1:1) proportions."
+}
