@@ -1,0 +1,12 @@
+{
+  "pair_id": "pair1",
+  "strategy": "strategy2_structured",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "2026-12-07T12:31:51.486Z",
+  "gold_conflict_type": "replication_failure",
+  "type_match": true,
+  "conflicting_claim": "Replacing the inner product with a multi-layer perceptron (neural collaborative filtering) yields significant improvements over matrix factorization for collaborative filtering.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A introduces Neural Collaborative Filtering (NCF) and claims that using a multi-layer perceptron to model user-item interactions outperforms standard matrix factorization. Paper B revisits these experiments and demonstrates that a properly tuned matrix factorization model with a standard dot product substantially outperforms NCF. This constitutes a replication failure where the claimed neural superiority is attributed to suboptimal hyperparameter selection in the original baselines."
+}

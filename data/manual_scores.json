@@ -1,0 +1,32 @@
+{
+  "pair1": {
+    "strategy1_zeroshot": {
+      "claim_correct": "Yes",
+      "explanation_quality": 4
+    },
+    "strategy2_structured": {
+      "claim_correct": "Yes",
+      "explanation_quality": 4
+    }
+  },
+  "pair2": {
+    "strategy1_zeroshot": {
+      "claim_correct": "Yes",
+      "explanation_quality": 4
+    },
+    "strategy2_structured": {
+      "claim_correct": "Yes",
+      "explanation_quality": 5
+    }
+  },
+  "pair3": {
+    "strategy1_zeroshot": {
+      "claim_correct": "Yes",
+      "explanation_quality": 3
+    },
+    "strategy2_structured": {
+      "claim_correct": "Yes",
+      "explanation_quality": 3
+    }
+  }
+}

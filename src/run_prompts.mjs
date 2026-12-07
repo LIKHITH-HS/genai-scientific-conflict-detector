@@ -17,6 +17,7 @@ function printHelp() {
 
 Options:
   --dry-run             Validate inputs, prompts, and gold labels without calling an LLM
+  --skip-existing       Skip combinations whose output JSON already exists in outputs/
   --provider <name>     Override provider (gemini | openai | groq | openrouter | ollama)
   --model <name>        Override model name for the selected provider
   --pair <id>           Run only a single pair (pair1 | pair2 | pair3)
@@ -83,6 +84,12 @@ export async function runPipeline(argv = process.argv.slice(2), rootDir = ROOT) 
         continue;
       }
 
+      const outFile = path.join(outputsDir, `${pairId}_${strategy.id}.json`);
+      if (args.skipExisting && fs.existsSync(outFile)) {
+        console.log(`[SKIP] ${path.relative(rootDir, outFile)} already exists.`);
+        continue;
+      }
+
       console.log(`Running ${pairId} with ${strategy.id}...`);
       const { rawText, provider, model } = await callLlm(prompt, {
         provider: args.provider,
@@ -90,7 +97,6 @@ export async function runPipeline(argv = process.argv.slice(2), rootDir = ROOT) 
       });
       const result = parseModelJson(rawText);
 
-      const outFile = path.join(outputsDir, `${pairId}_${strategy.id}.json`);
       const payload = {
         pair_id: pairId,
         strategy: strategy.id,
@@ -103,6 +109,7 @@ export async function runPipeline(argv = process.argv.slice(2), rootDir = ROOT) 
       };
       fs.writeFileSync(outFile, JSON.stringify(payload, null, 2) + "\n", "utf8");
       console.log(`Saved ${path.relative(rootDir, outFile)} (type: ${result.conflict_type})`);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     }
   }
 

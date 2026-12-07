@@ -1,7 +1,8 @@
 import { ALLOWED_TYPES, isRealValue } from "./config.mjs";
 
 const REQUEST_TIMEOUT_MS = 120_000;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 5;
+const MAX_RETRY_DELAY_MS = 20_000;
 
 /**
  * Extract and validate the expected 3-key JSON object from an LLM response.
@@ -58,6 +59,7 @@ export function parseModelJson(rawText) {
 async function fetchJsonWithRetry(url, init, providerLabel) {
   let lastErr;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
+    let retryAfterMs = 0;
     try {
       const res = await fetch(url, {
         ...init,
@@ -74,13 +76,22 @@ async function fetchJsonWithRetry(url, init, providerLabel) {
       if (res.ok) return data;
 
       const retryable = res.status === 429 || res.status >= 500;
-      lastErr = new Error(`${providerLabel} API error (${res.status}): ${JSON.stringify(data)}`);
-      if (!retryable || attempt === MAX_RETRIES) throw lastErr;
+      const err = new Error(`${providerLabel} API error (${res.status}): ${JSON.stringify(data)}`);
+      err.nonRetryable = !retryable;
+      const retryAfterHeader = res.headers.get("retry-after");
+      if (retryAfterHeader && /^\d+$/.test(retryAfterHeader.trim())) {
+        retryAfterMs = Number(retryAfterHeader.trim()) * 1000;
+      }
+      throw err;
     } catch (err) {
       lastErr = err;
-      if (attempt === MAX_RETRIES) throw lastErr;
+      if (err?.nonRetryable || attempt === MAX_RETRIES) throw lastErr;
     }
-    const delayMs = 1000 * 2 ** attempt;
+    const baseDelay = Math.min(MAX_RETRY_DELAY_MS, 2000 * 2 ** attempt);
+    const delayMs = Math.max(retryAfterMs, baseDelay + Math.floor(Math.random() * 500));
+    console.warn(
+      `${providerLabel} request failed (${lastErr.message}). Retrying in ${(delayMs / 1000).toFixed(1)}s (${attempt + 1}/${MAX_RETRIES})...`
+    );
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
   throw lastErr;
@@ -111,7 +122,7 @@ export function resolveProviderConfig(options = {}) {
   }
 
   if (provider === "gemini") {
-    return { provider, model: options.model || process.env.GEMINI_MODEL || "gemini-2.5-flash" };
+    return { provider, model: options.model || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite" };
   }
   if (provider === "openai") {
     return {

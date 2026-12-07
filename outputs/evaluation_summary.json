@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-07T12:45:36.625Z",
+  "missing_outputs": [],
+  "strategy_metrics": {
+    "strategy1_zeroshot": {
+      "total": 3,
+      "typeMatches": 1
+    },
+    "strategy2_structured": {
+      "total": 3,
+      "typeMatches": 2
+    }
+  },
+  "rows": [
+    {
+      "pair": "pair1",
+      "strategy": "strategy1_zeroshot",
+      "strategyLabel": "Strategy 1 (Zero-Shot)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "replication_failure",
+      "modelType": "contradictory_results",
+      "typeMatch": false,
+      "goldClaim": "Replacing the dot product with a learned neural interaction function (MLP/NeuMF) outperforms standard Matrix Factorization on implicit-feedback collaborative filtering.",
+      "modelClaim": "Paper A claims that replacing the dot product with multi-layer perceptrons significantly improves collaborative filtering performance, whereas Paper B claims that a properly tuned dot product substantially outperforms the MLP-based neural collaborative filtering approach.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 4,
+      "goldExplanation": "Paper A concludes that learned neural interaction layers (MLP and NeuMF) surpass Matrix Factorization baselines, whereas Paper B re-evaluates the exact same benchmarks with a properly regularized and tuned dot-product Matrix Factorization model and finds it outperforms both MLP and NeuMF. Paper B further shows in Section 4 (Figure 3) and Appendix A.3 that MLPs struggle to approximate high-dimensional dot products and that Paper A's predictive-factor notation obscured larger underlying embedding sizes.",
+      "modelExplanation": "Paper A introduces Neural Collaborative Filtering (NCF) and demonstrates through experiments that using non-linear neural network layers to model user-item interactions yields superior recommendation performance compared to traditional matrix factorization. In contrast, Paper B revisits these experiments and proves that with proper hyperparameter tuning, simple dot product models outperform NCF. Furthermore, Paper B highlights that MLPs struggle to accurately learn a dot product function and are computationally too expensive for production environments."
+    },
+    {
+      "pair": "pair1",
+      "strategy": "strategy2_structured",
+      "strategyLabel": "Strategy 2 (Structured)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "replication_failure",
+      "modelType": "replication_failure",
+      "typeMatch": true,
+      "goldClaim": "Replacing the dot product with a learned neural interaction function (MLP/NeuMF) outperforms standard Matrix Factorization on implicit-feedback collaborative filtering.",
+      "modelClaim": "Replacing the inner product with a multi-layer perceptron (neural collaborative filtering) yields significant improvements over matrix factorization for collaborative filtering.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 4,
+      "goldExplanation": "Paper A concludes that learned neural interaction layers (MLP and NeuMF) surpass Matrix Factorization baselines, whereas Paper B re-evaluates the exact same benchmarks with a properly regularized and tuned dot-product Matrix Factorization model and finds it outperforms both MLP and NeuMF. Paper B further shows in Section 4 (Figure 3) and Appendix A.3 that MLPs struggle to approximate high-dimensional dot products and that Paper A's predictive-factor notation obscured larger underlying embedding sizes.",
+      "modelExplanation": "Paper A introduces Neural Collaborative Filtering (NCF) and claims that using a multi-layer perceptron to model user-item interactions outperforms standard matrix factorization. Paper B revisits these experiments and demonstrates that a properly tuned matrix factorization model with a standard dot product substantially outperforms NCF. This constitutes a replication failure where the claimed neural superiority is attributed to suboptimal hyperparameter selection in the original baselines."
+    },
+    {
+      "pair": "pair2",
+      "strategy": "strategy1_zeroshot",
+      "strategyLabel": "Strategy 1 (Zero-Shot)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "methodological_disagreement",
+      "modelType": "methodological_disagreement",
+      "typeMatch": true,
+      "goldClaim": "Large language models exhibit sharp, unpredictable emergent capabilities at critical scale thresholds that cannot be predicted by extrapolating smaller models.",
+      "modelClaim": "Paper A claims that emergent abilities in large language models are a fundamental and unpredictable consequence of scale, whereas Paper B argues that these emergent abilities are a methodological artifact caused by the choice of non-linear metrics rather than fundamental model changes.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 4,
+      "goldExplanation": "Paper A interprets sharp performance jumps on downstream benchmarks as qualitative phase-like emergent abilities of scaling LLMs, whereas Paper B demonstrates that these apparent jumps are induced by the researcher's choice of nonlinear or discontinuous evaluation metrics and limited test resolution. When evaluated with continuous or linear metrics on the same outputs, performance scales smoothly and predictably.",
+      "modelExplanation": "Paper A asserts that certain capabilities abruptly appear only in models past a specific scale threshold, making them unpredictable by extrapolating from smaller models. Conversely, Paper B investigates this phenomenon and concludes that the apparent sudden emergence is actually an illusion created by researchers using non-linear or discontinuous evaluation metrics. When continuous or linear metrics are applied instead, model performance improves smoothly and predictably with scale, refuting the claim that emergence is a fundamental property of scaling."
+    },
+    {
+      "pair": "pair2",
+      "strategy": "strategy2_structured",
+      "strategyLabel": "Strategy 2 (Structured)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "methodological_disagreement",
+      "modelType": "methodological_disagreement",
+      "typeMatch": true,
+      "goldClaim": "Large language models exhibit sharp, unpredictable emergent capabilities at critical scale thresholds that cannot be predicted by extrapolating smaller models.",
+      "modelClaim": "Large language models display emergent abilities that are sharp, unpredictable, and absent in smaller models.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 5,
+      "goldExplanation": "Paper A interprets sharp performance jumps on downstream benchmarks as qualitative phase-like emergent abilities of scaling LLMs, whereas Paper B demonstrates that these apparent jumps are induced by the researcher's choice of nonlinear or discontinuous evaluation metrics and limited test resolution. When evaluated with continuous or linear metrics on the same outputs, performance scales smoothly and predictably.",
+      "modelExplanation": "Paper A claims that larger language models possess unpredictable, emergent abilities that appear suddenly at scale and cannot be extrapolated from smaller models. Paper B challenges this by demonstrating that these apparent emergent abilities are artifacts of nonlinear or discontinuous evaluation metrics rather than fundamental changes in model behavior. When continuous or linear metrics are used, model performance improves smoothly and predictably with scale."
+    },
+    {
+      "pair": "pair3",
+      "strategy": "strategy1_zeroshot",
+      "strategyLabel": "Strategy 1 (Zero-Shot)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "outdated_information",
+      "modelType": "contradictory_results",
+      "typeMatch": false,
+      "goldClaim": "For a fixed compute budget, optimal LLM training should allocate most extra compute to scaling model parameters (N ~ C^0.73) rather than training tokens (D ~ C^0.27).",
+      "modelClaim": "Paper A claims that optimal compute allocation requires scaling model size much faster than dataset size, whereas Paper B claims that model size and training tokens should be scaled equally.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 3,
+      "goldExplanation": "Paper A's 2020 scaling prescription advised prioritizing model parameter count over dataset size, causing subsequent LLMs to be trained around ~300B tokens and undertrained. Paper B updates this finding with newer evidence across 400+ models and shows that Paper A's fixed learning-rate schedule and smaller model range overestimated intermediate losses; matching the cosine schedule to the training horizon reveals parameters and tokens should scale in roughly equal (1:1) proportions.",
+      "modelExplanation": "Paper A (Kaplan et al.) concludes that larger models are significantly more sample-efficient, meaning that optimal training involves scaling parameters heavily while stopping well before convergence on modest datasets. In contrast, Paper B (Hoffmann et al., the Chinchilla paper) re-evaluates scaling laws and demonstrates that previous models were significantly under-trained, arguing instead for a balanced approach where model size and the number of training tokens are scaled in equal proportion as compute increases."
+    },
+    {
+      "pair": "pair3",
+      "strategy": "strategy2_structured",
+      "strategyLabel": "Strategy 2 (Structured)",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "goldType": "outdated_information",
+      "modelType": "methodological_disagreement",
+      "typeMatch": false,
+      "goldClaim": "For a fixed compute budget, optimal LLM training should allocate most extra compute to scaling model parameters (N ~ C^0.73) rather than training tokens (D ~ C^0.27).",
+      "modelClaim": "Optimal compute-efficient training requires scaling model size disproportionately relative to dataset size, resulting in models that are trained on modest amounts of data before convergence.",
+      "claimCorrect": "Yes",
+      "explanationQuality": 3,
+      "goldExplanation": "Paper A's 2020 scaling prescription advised prioritizing model parameter count over dataset size, causing subsequent LLMs to be trained around ~300B tokens and undertrained. Paper B updates this finding with newer evidence across 400+ models and shows that Paper A's fixed learning-rate schedule and smaller model range overestimated intermediate losses; matching the cosine schedule to the training horizon reveals parameters and tokens should scale in roughly equal (1:1) proportions.",
+      "modelExplanation": "Paper A claims that compute-optimal training heavily favors scaling model parameters over increasing dataset size. In contrast, Paper B uses a broader set of models and a revised fitting methodology to conclude that model size and training tokens should be scaled equally, demonstrating that prior models like GPT-3 were severely under-trained on data."
+    }
+  ]
+}

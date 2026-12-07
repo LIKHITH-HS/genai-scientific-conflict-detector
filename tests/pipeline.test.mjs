@@ -118,8 +118,17 @@ test("parseModelJson handles plain JSON, markdown fences, normalization, and val
 });
 
 test("parseCliArgs parses boolean flags and key-value flags", () => {
-  const parsed = parseCliArgs(["--dry-run", "--provider", "openai", "--model=gpt-4o-mini", "--pair", "pair2"]);
+  const parsed = parseCliArgs([
+    "--dry-run",
+    "--skip-existing",
+    "--provider",
+    "openai",
+    "--model=gpt-4o-mini",
+    "--pair",
+    "pair2",
+  ]);
   assert.equal(parsed.dryRun, true);
+  assert.equal(parsed.skipExisting, true);
   assert.equal(parsed.provider, "openai");
   assert.equal(parsed.model, "gpt-4o-mini");
   assert.equal(parsed.pair, "pair2");

@@ -59,11 +59,13 @@ export function loadDotEnv(envPath = path.join(ROOT, ".env")) {
  * @param {string[]} argv
  */
 export function parseCliArgs(argv) {
-  const args = { dryRun: false, help: false };
+  const args = { dryRun: false, skipExisting: false, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
     if (token === "--dry-run") {
       args.dryRun = true;
+    } else if (token === "--skip-existing") {
+      args.skipExisting = true;
     } else if (token === "--help" || token === "-h") {
       args.help = true;
     } else if (token.startsWith("--")) {
